@@ -7,7 +7,7 @@ class Database {
     
     private function __construct() {
         try {
-            // First connect without database to create it if needed
+
             $pdo = new PDO(
                 "mysql:host=" . DB_HOST,
                 DB_USER,
@@ -15,11 +15,11 @@ class Database {
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
             );
             
-            // Create database if not exists
+
             $pdo->exec("CREATE DATABASE IF NOT EXISTS " . DB_NAME);
             $pdo->exec("USE " . DB_NAME);
             
-            // Create tables if not exist
+
             $pdo->exec("
                 CREATE TABLE IF NOT EXISTS users (
                     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -57,7 +57,7 @@ class Database {
                 )
             ");
             
-            // Create admin user if not exists
+
             $stmt = $pdo->prepare("SELECT id FROM users WHERE username = 'admin'");
             $stmt->execute();
             if (!$stmt->fetch()) {
